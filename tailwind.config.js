@@ -3,26 +3,25 @@ export default {
   content: ["./src/**/*.{js,ts,jsx,tsx}"],
   theme: {
     extend: {
-      backgroundImage: {
-        fabric:
-          'url("https://transparenttextures.com/patterns/45-degree-fabric-dark.png")',
-      },
       colors: {
-        primary: {
-          100: "#e9e9e9",
-          200: "#191919",
-          300: "#757575",
-        },
-        secondary: {
-          100: "#dacfcb",
-          200: "#67b967",
-        },
+        ink: "#09090b",
+        surface: "#111114",
+        raised: "#18181c",
+        fg: "#ededef",
+        muted: "#8b8b94",
+        faint: "#5a5a63",
+        accent: "#86e39a",
+      },
+      borderColor: {
+        line: "rgba(255, 255, 255, 0.08)",
+        "line-strong": "rgba(255, 255, 255, 0.16)",
       },
       fontFamily: {
-        body: ["Oxanium"],
+        sans: ["var(--font-geist)", "system-ui", "sans-serif"],
+        mono: ["var(--font-geist-mono)", "ui-monospace", "monospace"],
       },
-      gridTemplateColumns: {
-        "2fr-1fr": "2fr 1fr",
+      maxWidth: {
+        page: "1120px",
       },
     },
   },

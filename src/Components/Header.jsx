@@ -1,50 +1,80 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { profile } from "../data/profile";
+
+const links = [
+  { href: "/projects", label: "Work" },
+  { href: "/contact", label: "Contact" },
+];
+
+const lagosTime = () =>
+  new Intl.DateTimeFormat("en-US", {
+    hour: "numeric",
+    minute: "2-digit",
+    timeZone: "Africa/Lagos",
+  }).format(new Date());
 
 const Header = () => {
+  const pathname = usePathname();
   const [time, setTime] = useState("");
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const interval = setInterval(async () => {
-      const date = new Date();
-      const hour = date.getHours();
-      const mins = date.getMinutes();
+    setTime(lagosTime());
+    const interval = setInterval(() => setTime(lagosTime()), 15_000);
 
-      const period = hour >= 12 ? "PM" : "AM";
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
 
-      const hours12 = hour % 12 || 12;
-
-      const time12 = `${hours12}:${mins < 10 ? "0" + mins : mins} ${period}`;
-
-      setTime(time12);
-    }, 1000);
-
-    return () => clearInterval(interval);
+    return () => {
+      clearInterval(interval);
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   return (
-    <header data-aos="fade-down" className="header">
-      <div
-        className={`flex place-content-between ease-in duration-500 max-w-[1100px] mx-auto px-3`}
-      >
-        <Link
-          href="/"
-          className="md:text-2xl font-medium cursor-pointer hover"
-        >
-          Victor Idowu
+    <header
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${
+        scrolled
+          ? "border-line bg-ink/70 backdrop-blur-xl"
+          : "border-transparent bg-transparent"
+      }`}
+    >
+      <div className="page flex h-16 items-center justify-between gap-4">
+        <Link href="/" className="group flex items-center gap-2.5 text-sm font-medium">
+          <span className="h-2 w-2 rounded-full bg-accent shadow-[0_0_12px_2px] shadow-accent/50 transition-transform group-hover:scale-125" />
+          {profile.name}
         </Link>
-        <p className="text-xs items-center flex gap-2">
-          {time}
-          <img
-            alt="🇳🇬"
-            draggable="false"
-            src="https://abs-0.twimg.com/emoji/v2/svg/1f1f3-1f1ec.svg"
-            title="Flag of Nigeria"
-            className="w-4 pb-1"
-          ></img>
-        </p>
+
+        <nav className="flex items-center gap-1 text-sm sm:gap-2">
+          {links.map(({ href, label }) => (
+            <Link
+              key={href}
+              href={href}
+              aria-current={pathname === href ? "page" : undefined}
+              className={`rounded-full px-3 py-1.5 transition-colors hover:text-fg ${
+                pathname === href ? "bg-raised text-fg" : "text-muted"
+              }`}
+            >
+              {label}
+            </Link>
+          ))}
+          <a
+            href={profile.resume}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-full px-3 py-1.5 text-muted transition-colors hover:text-fg"
+          >
+            Résumé ↗
+          </a>
+          <span className="ml-3 hidden min-w-[9ch] font-mono text-xs text-faint md:inline">
+            {time && `Lagos ${time}`}
+          </span>
+        </nav>
       </div>
     </header>
   );

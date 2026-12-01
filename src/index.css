@@ -1,45 +1,64 @@
-@import url("https://fonts.googleapis.com/css2?family=Oxanium:wght@200;300;400;500;600;700;800&display=swap");
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  color-scheme: dark;
+}
+
 html {
   overflow-x: hidden;
+  scroll-behavior: smooth;
 }
 
 body {
-  @apply bg-fabric bg-[#191919] relative;
+  @apply bg-ink font-sans text-fg antialiased;
 }
 
-.header {
-  @apply fixed py-4 sm:py-5 left-0 right-0 top-0 z-50 backdrop-blur-md bg-transparent;
+::selection {
+  @apply bg-accent text-ink;
 }
 
-.h2 {
-  @apply text-xl font-medium md:text-3xl xl:text-4xl uppercase;
+:focus-visible {
+  @apply rounded-sm outline outline-2 outline-offset-4 outline-accent;
 }
 
-.text {
-  @apply text-base  md:text-xl;
+@layer components {
+  .page {
+    @apply mx-auto w-full max-w-page px-4 sm:px-6;
+  }
+
+  .eyebrow {
+    @apply font-mono text-xs uppercase tracking-[0.18em] text-muted;
+  }
+
+  .section-title {
+    @apply text-2xl font-medium tracking-tight sm:text-3xl;
+  }
+
+  .chip {
+    @apply rounded-full border border-line px-2.5 py-1 font-mono text-[11px] text-muted;
+  }
+
+  .btn {
+    @apply inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-colors duration-200;
+  }
+
+  .btn-primary {
+    @apply btn bg-fg text-ink hover:bg-accent;
+  }
+
+  .btn-ghost {
+    @apply btn border border-line-strong text-fg hover:border-fg;
+  }
+
+  .link-underline {
+    @apply underline decoration-faint underline-offset-4 transition-colors hover:text-accent hover:decoration-accent;
+  }
 }
 
-.hover {
-  @apply hover:text-secondary-200;
-}
-
-.sections {
-  @apply mt-28 md:mt-44;
-}
-
-.social {
-  @apply text-2xl md:text-3xl flex gap-3 mt-4 items-center;
-}
-
-.project-links {
-  @apply text-3xl px-3 text-secondary-200 flex place-content-between absolute left-1 right-1 top-4 sm:top-14 sm:text-4xl lg:opacity-0 ease-in duration-500;
-}
-
-.footer {
-  @apply fixed p-3 md:py-5 md:px-10 xl:px-20 inset-x-0 bottom-0 z-50 flex flex-col md:flex-row gap-2 place-items-center md:place-content-between bg-primary-200 bg-fabric  text-xs sm:text-base md:text-lg;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

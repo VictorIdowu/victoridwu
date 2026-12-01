@@ -1,49 +1,19 @@
 "use client";
 
-import { Icon } from "@iconify/react";
+import Socials from "./Socials";
+import { profile } from "../data/profile";
 
-const Footer = () => {
-  const currentYear = new Date().getFullYear();
-  return (
-    <div className="border-t-[0.002px] border-primary-300 mb-24 flex flex-col items-center w-full text-sm py-20 gap-10 max-w-[1000px] mx-auto">
-      <h5 className="">Built with:</h5>
-      <div className="flex gap-4">
-        <div className="flex gap-1 items-center">
-          <Icon icon="logos:react" />
-          <a
-            href="https://react.com"
-            target="_blank"
-            className="hover:underline"
-          >
-            React
-          </a>
-        </div>
-        <div className="flex gap-1 items-center">
-          <Icon icon="devicon:tailwindcss" />
-          <a
-            href="https://tailwindcss.com"
-            target="_blank"
-            className="hover:underline"
-          >
-            Tailwind
-          </a>
-        </div>
-        <div className="flex gap-1 items-center">
-          <Icon icon="devicon:vercel" />
-          <a
-            href="https://vercel.com"
-            target="_blank"
-            className="hover:underline"
-          >
-            Vercel
-          </a>
-        </div>
-      </div>
-      <p className="text-xs text-primary-300">
-        Copyright © Victor Idowu {currentYear} All rights Reserved
+const Footer = () => (
+  <footer className="mt-32 border-t border-line">
+    <div className="page flex flex-col gap-6 py-10 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
+      <p>
+        © {new Date().getFullYear()} {profile.name}
+        <span className="mx-2 text-faint">·</span>
+        Built with Next.js, Three.js &amp; Tailwind
       </p>
+      <Socials />
     </div>
-  );
-};
+  </footer>
+);
 
 export default Footer;

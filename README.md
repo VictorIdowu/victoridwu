@@ -1,6 +1,6 @@
 # Victor Idowu — Portfolio
 
-Personal portfolio built with [Next.js](https://nextjs.org) (App Router), Tailwind CSS, framer-motion and AOS.
+Personal portfolio built with [Next.js](https://nextjs.org) (App Router), Tailwind CSS, framer-motion and react-three-fiber.
 
 ## Scripts
 

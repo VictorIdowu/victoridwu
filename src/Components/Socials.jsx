@@ -1,34 +1,30 @@
-"use client";
-
 import { AiFillGithub } from "react-icons/ai";
 import { BiLogoLinkedin } from "react-icons/bi";
-import { Icon } from "@iconify/react";
+import { MdOutlineEmail } from "react-icons/md";
+import { profile } from "../data/profile";
 
 const socials = [
-  { icon: <AiFillGithub />, url: "https://github.com/VictorIdowu" },
-  { icon: <BiLogoLinkedin />, url: "https://linkedin.com/in/vctoridowu" },
-  // {
-  //   icon: <Icon icon="ri:twitter-x-fill" className="scale-75" />,
-  //   url: "https://twitter.com/VictorIdowu_",
-  // },
+  { label: "GitHub", icon: AiFillGithub, url: profile.github },
+  { label: "LinkedIn", icon: BiLogoLinkedin, url: profile.linkedin },
+  { label: "Email", icon: MdOutlineEmail, url: `mailto:${profile.email}` },
 ];
 
-const Socials = () => {
-  return (
-    <aside data-aos="fade-up" className={`social ease-in duration-700`}>
-      {socials.map((social, i) => (
+const Socials = ({ className = "" }) => (
+  <ul className={`flex items-center gap-2 ${className}`}>
+    {socials.map(({ label, icon: Icon, url }) => (
+      <li key={label}>
         <a
-          key={i}
-          className="md:mb-4 hover:text-secondary-200 transition-colors duration-300"
-          rel="noopener noreferrer"
-          href={social.url}
+          href={url}
+          aria-label={label}
           target="_blank"
+          rel="noopener noreferrer"
+          className="grid h-9 w-9 place-items-center rounded-full border border-line text-lg text-muted transition-colors hover:border-line-strong hover:text-fg"
         >
-          {social.icon}
+          <Icon />
         </a>
-      ))}
-    </aside>
-  );
-};
+      </li>
+    ))}
+  </ul>
+);
 
 export default Socials;

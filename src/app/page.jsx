@@ -1,5 +1,17 @@
-import Intro from "../Components/Intro";
+import Hero from "../Components/Hero";
+import Projects from "../Components/Projects";
+import Experience from "../Components/Experience";
+import Stack from "../Components/Stack";
+import Contact from "../Components/Contact";
 
 export default function HomePage() {
-  return <Intro />;
+  return (
+    <>
+      <Hero />
+      <Projects index="01" limit={4} />
+      <Experience index="02" />
+      <Stack index="03" />
+      <Contact compact />
+    </>
+  );
 }
