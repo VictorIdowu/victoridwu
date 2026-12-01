@@ -1,3 +1,4 @@
+import Image from "next/image";
 import encentral from "../imgs/encentral.jpeg";
 import hng from "../imgs/hng.jpeg";
 
@@ -41,7 +42,7 @@ const Experience = () => {
               i % 2 === 1 && "flex-row-reverse "
             }`}
           >
-            <img
+            <Image
               data-aos={`${i % 2 === 1 ? "fade-left" : "fade-right"}`}
               src={item.img}
               alt={item.name}
@@ -67,9 +68,9 @@ const Experience = () => {
                 {typeof item.description === "object" ? (
                   <div className="text-white/75 text-sm pt-4 flex flex-col gap-1">
                     {item.description.map((text, i) => (
-                      <div className="flex gap-1">
+                      <div key={i} className="flex gap-1">
                         <span>•</span>
-                        <p key={i}>{text}</p>
+                        <p>{text}</p>
                       </div>
                     ))}
                   </div>

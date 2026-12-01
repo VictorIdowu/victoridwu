@@ -1,8 +1,17 @@
-# React + Vite
+# Victor Idowu — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal portfolio built with [Next.js](https://nextjs.org) (App Router), Tailwind CSS, framer-motion and AOS.
 
-Currently, two official plugins are available:
+## Scripts
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- `npm run dev` — start the dev server on http://localhost:3000
+- `npm run build` — production build
+- `npm start` — serve the production build
+- `npm run lint` — lint `src/`
+
+## Structure
+
+- `src/app/` — routes (`/`, `/projects`, `/contact`), the shared layout and the 404 page
+- `src/Components/` — page sections and UI components
+- `src/imgs/` — project and company images (served through `next/image`)
+- `public/` — favicon and other static files

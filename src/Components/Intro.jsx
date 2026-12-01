@@ -1,3 +1,5 @@
+"use client";
+
 import Experience from "./Experience";
 import Projects from "./Projects";
 import Socials from "./Socials";

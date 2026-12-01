@@ -1,7 +1,9 @@
-import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+"use client";
 
-const Header = ({ setActive }) => {
+import { useState, useEffect } from "react";
+import Link from "next/link";
+
+const Header = () => {
   const [time, setTime] = useState("");
 
   useEffect(() => {
@@ -28,8 +30,7 @@ const Header = ({ setActive }) => {
         className={`flex place-content-between ease-in duration-500 max-w-[1100px] mx-auto px-3`}
       >
         <Link
-          onClick={() => setActive("")}
-          to="/"
+          href="/"
           className="md:text-2xl font-medium cursor-pointer hover"
         >
           Victor Idowu

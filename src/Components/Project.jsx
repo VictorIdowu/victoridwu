@@ -1,6 +1,9 @@
+"use client";
+
 import { useState } from "react";
 import { AiFillGithub } from "react-icons/ai";
 import { LiaExternalLinkAltSolid } from "react-icons/lia";
+import Image from "next/image";
 
 const Project = ({ items }) => {
   const [projectHovered, setProjectHovered] = useState(false);
@@ -18,9 +21,10 @@ const Project = ({ items }) => {
         target="_blank"
         rel="noopener noreferrer"
       >
-        <img
+        <Image
           src={items.img}
           alt={items.name}
+          sizes="(min-width: 1024px) 500px, 100vw"
           className={`w-full h-full object-cover opacity-30 lg:opacity-100 brightness-50  relative ${
             projectHovered ? "lg:opacity-30" : ""
           }`}

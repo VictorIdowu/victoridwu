@@ -1,3 +1,5 @@
+"use client";
+
 import { AiFillGithub } from "react-icons/ai";
 import { BiLogoLinkedin } from "react-icons/bi";
 import { Icon } from "@iconify/react";
