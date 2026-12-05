@@ -3,6 +3,7 @@ import "../index.css";
 import Header from "../Components/Header";
 import Footer from "../Components/Footer";
 import ScrollProgress from "../Components/ScrollProgress";
+import Ambient from "../Components/Ambient";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
 const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
@@ -23,10 +24,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${geist.variable} ${geistMono.variable}`}>
       <body>
-        <div
-          aria-hidden
-          className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(60%_50%_at_50%_-10%,rgba(134,227,154,0.08),transparent)]"
-        />
+        <Ambient />
         <ScrollProgress />
         <Header />
         <main>{children}</main>

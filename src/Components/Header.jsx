@@ -3,10 +3,12 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { motion, useReducedMotion } from "framer-motion";
 import { profile } from "../data/profile";
 
 const links = [
   { href: "/projects", label: "Work" },
+  { href: "/office", label: "Office" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -19,6 +21,7 @@ const lagosTime = () =>
 
 const Header = () => {
   const pathname = usePathname();
+  const reduce = useReducedMotion();
   const [time, setTime] = useState("");
   const [scrolled, setScrolled] = useState(false);
 
@@ -37,7 +40,10 @@ const Header = () => {
   }, []);
 
   return (
-    <header
+    <motion.header
+      initial={reduce ? false : { y: "-100%", opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
       className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${
         scrolled
           ? "border-line bg-ink/70 backdrop-blur-xl"
@@ -45,7 +51,7 @@ const Header = () => {
       }`}
     >
       <div className="page flex h-16 items-center justify-between gap-4">
-        <Link href="/" className="group flex items-center gap-2.5 text-sm font-medium">
+        <Link href="/" className="group flex shrink-0 items-center gap-2.5 whitespace-nowrap text-sm font-medium">
           <span className="h-2 w-2 rounded-full bg-accent shadow-[0_0_12px_2px] shadow-accent/50 transition-transform group-hover:scale-125" />
           {profile.name}
         </Link>
@@ -56,7 +62,7 @@ const Header = () => {
               key={href}
               href={href}
               aria-current={pathname === href ? "page" : undefined}
-              className={`rounded-full px-3 py-1.5 transition-colors hover:text-fg ${
+              className={`rounded-full px-2.5 py-1.5 transition-colors sm:px-3 hover:text-fg ${
                 pathname === href ? "bg-raised text-fg" : "text-muted"
               }`}
             >
@@ -67,7 +73,7 @@ const Header = () => {
             href={profile.resume}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-full px-3 py-1.5 text-muted transition-colors hover:text-fg"
+            className="hidden whitespace-nowrap rounded-full px-3 py-1.5 text-muted transition-colors hover:text-fg sm:inline"
           >
             Résumé ↗
           </a>
@@ -76,7 +82,7 @@ const Header = () => {
           </span>
         </nav>
       </div>
-    </header>
+    </motion.header>
   );
 };
 

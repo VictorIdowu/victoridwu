@@ -10,6 +10,12 @@ export const profile = {
   linkedin: "https://linkedin.com/in/vctoridowu",
 };
 
+// Off-the-clock bits shown in the hero collage and the marquee. Edit freely.
+export const interests = {
+  playlist: ["Afrobeats for deep work", "Lo-fi to ship to", "Sunday jazz", "Alté, loud"],
+  marquee: ["Full-stack", "Fashion", "Books", "Music", "Business", "Lagos", "Next.js", "NestJS", "Good design", "Shipping"],
+};
+
 export const experience = [
   {
     company: "Sage Grey Technologies",

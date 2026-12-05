@@ -57,8 +57,222 @@ body {
   }
 }
 
+/* Idle motion for the project cover illustrations (SVG). Origin 0 0 = the parent group's anchor. */
+.anim-sway,
+.anim-sway-slow,
+.anim-tail,
+.anim-swim {
+  transform-box: view-box;
+  transform-origin: 0 0;
+}
+
+.anim-sway {
+  animation: sway 4.5s ease-in-out infinite;
+}
+
+.anim-sway-slow {
+  animation: sway-slow 7s ease-in-out infinite;
+}
+
+.anim-tail {
+  animation: tail 0.6s ease-in-out infinite;
+}
+
+.anim-swim {
+  animation: swim 9s ease-in-out infinite;
+}
+
+.anim-bubble {
+  animation: bubble 3.9s ease-in infinite;
+}
+
+.anim-drop {
+  animation: drop 3.2s ease-in infinite;
+}
+
+.anim-fall {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fall 8s linear infinite;
+}
+
+@keyframes sway {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
+
+@keyframes sway-slow {
+  0%, 100% { transform: rotate(-1.5deg); }
+  50% { transform: rotate(1.5deg); }
+}
+
+@keyframes tail {
+  0%, 100% { transform: rotate(-14deg); }
+  50% { transform: rotate(14deg); }
+}
+
+@keyframes swim {
+  0% { transform: translate(-30px, 0) scaleX(1); }
+  44% { transform: translate(30px, -6px) scaleX(1); }
+  50% { transform: translate(30px, -6px) scaleX(-1); }
+  94% { transform: translate(-30px, 4px) scaleX(-1); }
+  100% { transform: translate(-30px, 0) scaleX(1); }
+}
+
+@keyframes bubble {
+  0% { transform: translateY(0); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translateY(-52px); opacity: 0; }
+}
+
+@keyframes drop {
+  0% { transform: translateY(0); opacity: 0; }
+  10% { opacity: 1; }
+  70% { transform: translateY(70px); opacity: 1; }
+  80%, 100% { transform: translateY(74px); opacity: 0; }
+}
+
+@keyframes fall {
+  0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translate(40px, 70px) rotate(220deg); opacity: 0; }
+}
+
+/* ------------------------------------------------------------------ */
+/* Site-wide life: ambient light, marquee, shimmer                     */
+/* ------------------------------------------------------------------ */
+
+/* Slow-drifting coloured light behind everything (see Ambient.jsx) */
+.aurora {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  opacity: 0.16;
+  will-change: transform;
+}
+.aurora-a { animation: drift-a 26s ease-in-out infinite; }
+.aurora-b { animation: drift-b 32s ease-in-out infinite; }
+.aurora-c { animation: drift-c 38s ease-in-out infinite; }
+
+@keyframes drift-a {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(12vw, 8vh) scale(1.15); }
+}
+@keyframes drift-b {
+  0%, 100% { transform: translate(0, 0) scale(1.1); }
+  50% { transform: translate(-14vw, -6vh) scale(0.9); }
+}
+@keyframes drift-c {
+  0%, 100% { transform: translate(0, 0) scale(0.9); }
+  50% { transform: translate(6vw, -12vh) scale(1.2); }
+}
+
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 38s linear infinite;
+}
+.marquee:hover { animation-play-state: paused; }
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+/* A light sweep across primary buttons on hover */
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.55) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.7s ease;
+  pointer-events: none;
+}
+.btn-primary:hover::after { transform: translateX(120%); }
+
+.caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.05em;
+  margin-left: 1px;
+  vertical-align: text-bottom;
+  background: currentColor;
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+.eq span {
+  display: block;
+  width: 3px;
+  border-radius: 2px;
+  background: currentColor;
+  transform-origin: bottom;
+  animation: eq 0.9s ease-in-out infinite;
+}
+@keyframes eq {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+}
+.eq.paused span { animation-play-state: paused; }
+
+.spin-slow { animation: spin 6s linear infinite; }
+.spin-slow.paused { animation-play-state: paused; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ------------------------------------------------------------------ */
+/* The office (/office) on-screen controls                             */
+/* ------------------------------------------------------------------ */
+
+.of-fade { animation: of-fade 0.25s ease-out; }
+@keyframes of-fade { from { opacity: 0; } }
+
+.of-btn {
+  @apply rounded-xl border-2 border-white/25 bg-ink/70 font-medium uppercase tracking-wider text-fg backdrop-blur transition;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.of-btn:hover { @apply border-white/60; }
+.of-btn:active { @apply scale-95 border-accent bg-accent text-ink; }
+.of-btn:disabled { @apply scale-100 cursor-default border-white/25 bg-ink/70 text-fg opacity-35; }
+.of-btn.of-on { @apply border-accent bg-accent text-ink; }
+.of-view:not(:disabled) { @apply border-fg bg-fg text-ink; }
+
+.of-dpad {
+  display: grid;
+  grid-template: repeat(3, 46px) / repeat(3, 46px);
+  gap: 4px;
+}
+.of-dpad .up { grid-area: 1 / 2; }
+.of-dpad .left { grid-area: 2 / 1; }
+.of-dpad .right { grid-area: 2 / 3; }
+.of-dpad .down { grid-area: 3 / 2; }
+.of-dpad-hub {
+  grid-area: 2 / 2;
+  margin: 12px;
+  border-radius: 9999px;
+  background: rgba(134, 227, 154, 0.5);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .aurora,
+  .marquee,
+  .caret,
+  .eq span,
+  .spin-slow {
+    animation: none !important;
+  }
+
+  [class*="anim-"] {
+    animation: none !important;
   }
 }

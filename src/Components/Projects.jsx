@@ -21,8 +21,8 @@ const Projects = ({ limit, index, title = "Things I've built recently." }) => {
 
       {limit && limit < projects.length && (
         <Reveal className="mt-12 flex justify-center">
-          <Link href="/projects" className="btn-ghost">
-            All projects <span aria-hidden>→</span>
+          <Link href="/projects" className="btn-ghost group">
+            All projects <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">→</span>
           </Link>
         </Reveal>
       )}
